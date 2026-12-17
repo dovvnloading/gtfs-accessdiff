@@ -4,12 +4,16 @@ from __future__ import annotations
 import hashlib
 import json
 import tempfile
+import subprocess
 import urllib.request
 from collections import Counter
 from pathlib import Path
 
 from gtfs_accessdiff.audit import FeedError, compare_feeds, load_stops, resolved_statuses
-from verify_pilot_pair import independent_raw_diff, _stops
+from verify_pilot_pair import (
+    VALIDATOR_NAME, VALIDATOR_SHA256, VALIDATOR_URL, VALIDATOR_VERSION,
+    _stops, fetch_pinned, independent_raw_diff, summarize_validator_report,
+)
 
 SOURCE = "https://transport.data.gouv.fr/datasets/tisseo-reseau-transport-urbain-toulousain"
 LICENSE = "https://opendatacommons.org/licenses/odbl/1-0/"
@@ -113,10 +117,28 @@ def run():
             ]
         except (FeedError, ValueError, OSError) as exc:
             report["comparison_error"] = str(exc)
-        report["validator_scope"] = "AccessDiff parser and independent raw CSV; canonical GTFS validator not yet run"
+        # Reuse the project's already pinned canonical validator.
+        jar = root / VALIDATOR_NAME
+        fetch_pinned(VALIDATOR_URL, VALIDATOR_SHA256, jar, max_bytes=50 * 1024 * 1024)
+        report["canonical_validator"] = {
+            "version": VALIDATOR_VERSION, "sha256": VALIDATOR_SHA256, "releases": {}
+        }
+        for (day, _, _, _), path in zip(RELEASES, paths):
+            output = root / (day + "-validator")
+            command = ["java", "-Xmx2g", "-jar", str(jar), "-i", str(path),
+                       "-o", str(output), "-d", day, "-svu"]
+            proc = subprocess.run(command, capture_output=True, text=True, timeout=240, check=False)
+            if not (output / "report.json").exists():
+                raise RuntimeError(f"Canonical validator failed: {day}, exit={proc.returncode}")
+            summary = summarize_validator_report(output / "report.json", output / "system_errors.json")
+            summary.update(process_exit_code=proc.returncode, evaluation_date=day)
+            report["canonical_validator"]["releases"][day] = summary
+        report["validator_scope"] = "AccessDiff parser, independent raw CSV and canonical static GTFS validator"
     print("TISSEO_REPORT_BEGIN")
     print(json.dumps(report, ensure_ascii=True, indent=2, sort_keys=True))
     print("TISSEO_REPORT_END")
+    if not report.get("comparison", {}).get("qualifies"):
+        raise SystemExit("No qualifying comparable known baseline; review report")
 
 
 if __name__ == "__main__":
