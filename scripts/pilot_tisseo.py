@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from gtfs_accessdiff.audit import FeedError, compare_feeds, load_stops, resolved_statuses
-from verify_pilot_pair import independent_raw_diff
+from verify_pilot_pair import independent_raw_diff, _stops
 
 SOURCE = "https://transport.data.gouv.fr/datasets/tisseo-reseau-transport-urbain-toulousain"
 LICENSE = "https://opendatacommons.org/licenses/odbl/1-0/"
@@ -20,9 +20,16 @@ RELEASES = (
     ("2026-05-13", "81678.20260513.061907.952499.zip", "2026-05-12", "2026-06-15"),
     ("2026-05-14", "81678.20260514.061712.702963.zip", "2026-05-13", "2026-06-16"),
 )
-# First acquisition only; populate with observed digests and byte lengths
-# before any upstream submission. No moving/latest links are used.
-PINNED = {}
+# Original ZIP digests and byte lengths observed in acquisition run 50169778312.
+# Replay rejects any changed archive. No moving/latest links are used.
+PINNED = {
+    "81678.20260513.061907.952499.zip": (
+        "75fb894a78f262eac0d9ad7db037ffb3819e909ec4b96da326c897e157ff7577", 10732908
+    ),
+    "81678.20260514.061712.702963.zip": (
+        "e87180d28fc16849a909845c88cd1213f208c54e2fd8ad53c63e2d29df751147", 10751007
+    ),
+}
 MAX_BYTES = 64 * 1024 * 1024
 
 
@@ -39,7 +46,7 @@ def acquire(name, path):
             digest.update(chunk)
             output.write(chunk)
     checksum = digest.hexdigest()
-    if PINNED and PINNED.get(name) != (checksum, length):
+    if PINNED.get(name) != (checksum, length):
         raise ValueError("Archive differs from pinned acquisition")
     return {"url": url, "sha256": checksum, "bytes": length}
 
@@ -67,6 +74,23 @@ def run():
             paths.append(path)
         try:
             raw = independent_raw_diff(*paths, sample_size=5)
+            # A bounded review sample is useful even when no losses are found.
+            # Do not publish names, coordinates, or original stop rows.
+            before, after = (_stops(path) for path in paths)
+            common = sorted(before.keys() & after.keys())
+            sample = []
+            for value in ("1", "2"):
+                ids = [key for key in common if before[key].get("wheelchair_boarding", "").strip() == value]
+                for key in ids[:3]:
+                    sample.append({
+                        "stop_id_sha256_prefix": hashlib.sha256(key.encode("utf-8")).hexdigest()[:16],
+                        "baseline_raw": before[key].get("wheelchair_boarding", ""),
+                        "candidate_raw": after[key].get("wheelchair_boarding", ""),
+                        "name_exact_match": before[key].get("stop_name") == after[key].get("stop_name"),
+                        "coordinates_exact_match": all(before[key].get(k) == after[key].get(k) for k in ("stop_lat", "stop_lon")),
+                        "parent_exact_match": before[key].get("parent_station") == after[key].get("parent_station"),
+                    })
+            raw["baseline_known_review_sample"] = sample
             report["independent_raw_check"] = raw
             audit = compare_feeds(*paths)
             report["comparison"] = {
