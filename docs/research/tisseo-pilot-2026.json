@@ -1,0 +1,220 @@
+{
+  "attribution": "Tisséo Voyageurs / Tisséo Collectivités, published by Toulouse Métropole via transport.data.gouv.fr",
+  "canonical_validator": {
+    "releases": {
+      "2026-05-13": {
+        "evaluation_date": "2026-05-13",
+        "interpretation": "Independent GTFS compliance notices; they do not confirm cause, intent or physical effect of the metadata changes.",
+        "notice_count_by_severity": {
+          "INFO": 603,
+          "WARNING": 22
+        },
+        "notice_types": [
+          {
+            "code": "trip_headsign_matches_intermediate_stop",
+            "count": 603,
+            "severity": "INFO"
+          },
+          {
+            "code": "mixed_case_recommended_field",
+            "count": 21,
+            "severity": "WARNING"
+          },
+          {
+            "code": "missing_recommended_file",
+            "count": 1,
+            "severity": "WARNING"
+          }
+        ],
+        "process_exit_code": 0,
+        "system_errors_count": 0,
+        "system_errors_interpretation": "null means no recognized error array was exposed, not that the validator proved zero errors",
+        "system_errors_keys": [
+          "notices"
+        ],
+        "system_errors_schema": "dict",
+        "validator_version": "8.0.1"
+      },
+      "2026-05-14": {
+        "evaluation_date": "2026-05-14",
+        "interpretation": "Independent GTFS compliance notices; they do not confirm cause, intent or physical effect of the metadata changes.",
+        "notice_count_by_severity": {
+          "INFO": 603,
+          "WARNING": 22
+        },
+        "notice_types": [
+          {
+            "code": "trip_headsign_matches_intermediate_stop",
+            "count": 603,
+            "severity": "INFO"
+          },
+          {
+            "code": "mixed_case_recommended_field",
+            "count": 21,
+            "severity": "WARNING"
+          },
+          {
+            "code": "missing_recommended_file",
+            "count": 1,
+            "severity": "WARNING"
+          }
+        ],
+        "process_exit_code": 0,
+        "system_errors_count": 0,
+        "system_errors_interpretation": "null means no recognized error array was exposed, not that the validator proved zero errors",
+        "system_errors_keys": [
+          "notices"
+        ],
+        "system_errors_schema": "dict",
+        "validator_version": "8.0.1"
+      }
+    },
+    "sha256": "19293ddd9b6f954f216d4f12054bd8a3232921751c4484339e339764a91000e2",
+    "version": "8.0.1"
+  },
+  "comparison": {
+    "added_record_ids": 0,
+    "baseline_comparable_known_records": 5696,
+    "comparable_overlap": 1,
+    "comparable_records": 5696,
+    "information_gains": 0,
+    "information_losses": 0,
+    "matched_records": 5696,
+    "new_known_records": 5696,
+    "new_records": 5696,
+    "old_known_records": 5696,
+    "old_records": 5696,
+    "qualifies": true,
+    "quarantined_ids": 0,
+    "removed_record_ids": 0,
+    "status": "no_information_losses_detected",
+    "status_changes": 0,
+    "status_transitions": [
+      {
+        "baseline": "1",
+        "candidate": "1",
+        "records": 4669
+      },
+      {
+        "baseline": "2",
+        "candidate": "2",
+        "records": 1027
+      }
+    ]
+  },
+  "independent_raw_check": {
+    "added_ids": 0,
+    "baseline_known_review_sample": [
+      {
+        "baseline_raw": "1",
+        "candidate_raw": "1",
+        "coordinates_exact_match": true,
+        "name_exact_match": true,
+        "parent_exact_match": true,
+        "stop_id_sha256_prefix": "00060b7722a8d3b1"
+      },
+      {
+        "baseline_raw": "1",
+        "candidate_raw": "1",
+        "coordinates_exact_match": true,
+        "name_exact_match": true,
+        "parent_exact_match": true,
+        "stop_id_sha256_prefix": "8f51abab2d09177d"
+      },
+      {
+        "baseline_raw": "1",
+        "candidate_raw": "1",
+        "coordinates_exact_match": true,
+        "name_exact_match": true,
+        "parent_exact_match": true,
+        "stop_id_sha256_prefix": "94bda015e7b54c15"
+      },
+      {
+        "baseline_raw": "2",
+        "candidate_raw": "2",
+        "coordinates_exact_match": true,
+        "name_exact_match": true,
+        "parent_exact_match": true,
+        "stop_id_sha256_prefix": "756465b95c6c5df3"
+      },
+      {
+        "baseline_raw": "2",
+        "candidate_raw": "2",
+        "coordinates_exact_match": true,
+        "name_exact_match": true,
+        "parent_exact_match": true,
+        "stop_id_sha256_prefix": "0b92cfd4b33d8e1b"
+      },
+      {
+        "baseline_raw": "2",
+        "candidate_raw": "2",
+        "coordinates_exact_match": true,
+        "name_exact_match": true,
+        "parent_exact_match": true,
+        "stop_id_sha256_prefix": "1172714fb5ff97a8"
+      }
+    ],
+    "baseline_stop_records": 5696,
+    "candidate_stop_records": 5696,
+    "limitations": "Raw field check; does not resolve parent accessibility, verify real stop identity, or establish physical accessibility.",
+    "raw_known_to_unknown_count": 0,
+    "raw_known_to_unknown_exact_coord_count": 0,
+    "raw_known_to_unknown_exact_name_count": 0,
+    "raw_known_to_unknown_exact_parent_count": 0,
+    "raw_transitions": [
+      {
+        "baseline": "1",
+        "candidate": "1",
+        "count": 4669
+      },
+      {
+        "baseline": "2",
+        "candidate": "2",
+        "count": 1027
+      }
+    ],
+    "removed_ids": 0,
+    "review_sample": [],
+    "shared_ids": 5696
+  },
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "note": "Published metadata only; no physical-accessibility inference.",
+  "pins_enforced": true,
+  "releases": [
+    {
+      "bytes": 10732908,
+      "effective_values": {
+        "1": 4669,
+        "2": 1027
+      },
+      "publication_date": "2026-05-13",
+      "records": 5696,
+      "resolution_kinds": {
+        "explicit": 5696
+      },
+      "sha256": "75fb894a78f262eac0d9ad7db037ffb3819e909ec4b96da326c897e157ff7577",
+      "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81678/81678.20260513.061907.952499.zip",
+      "valid_from": "2026-05-12",
+      "valid_to": "2026-06-15"
+    },
+    {
+      "bytes": 10751007,
+      "effective_values": {
+        "1": 4669,
+        "2": 1027
+      },
+      "publication_date": "2026-05-14",
+      "records": 5696,
+      "resolution_kinds": {
+        "explicit": 5696
+      },
+      "sha256": "e87180d28fc16849a909845c88cd1213f208c54e2fd8ad53c63e2d29df751147",
+      "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81678/81678.20260514.061712.702963.zip",
+      "valid_from": "2026-05-13",
+      "valid_to": "2026-06-16"
+    }
+  ],
+  "source": "https://transport.data.gouv.fr/datasets/tisseo-reseau-transport-urbain-toulousain",
+  "specific_terms": "https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl",
+  "validator_scope": "AccessDiff parser, independent raw CSV and canonical static GTFS validator"
+}
